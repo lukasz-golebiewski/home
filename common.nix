@@ -61,7 +61,7 @@ in
     ripgrep
     sbt-extras
     signal-export
-    silver-searcher #ag
+    silver-searcher-ng #ag
     tldr
     typescript
     vim
