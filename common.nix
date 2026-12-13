@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, pkgs-unstable, ... }:
 
 let
   qnapi = import ./qnapi.nix { inherit pkgs; };
@@ -239,7 +239,11 @@ in
     ];
   };
 
-  programs.gpg.enable = true;
+  # GnuPG 2.4 cannot create Kyber subkeys. This package is 2.5 from nixpkgs-unstable.
+  programs.gpg = {
+    enable = true;
+    package = pkgs-unstable.gnupg_25_experimental;
+  };
 
   programs.ssh = {
     enable = true;
