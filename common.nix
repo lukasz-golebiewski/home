@@ -240,9 +240,11 @@ in
   };
 
   # GnuPG 2.4 cannot create Kyber subkeys. This package is 2.5 from nixpkgs-unstable.
+  # guiSupport is off on Linux, so the agent would have no pinentry and would
+  # need a handwritten gpg-agent.conf. Darwin already defaults it on.
   programs.gpg = {
     enable = true;
-    package = pkgs-unstable.gnupg_25_experimental;
+    package = pkgs-unstable.gnupg_25_experimental.override { guiSupport = true; };
   };
 
   programs.ssh = {
