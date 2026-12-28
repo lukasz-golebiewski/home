@@ -38,6 +38,7 @@ in
     ffmpeg
     fluxcd
     fortune
+    gh
     git-crypt
     #git-remote-gcrypt
     google-cloud-sdk
