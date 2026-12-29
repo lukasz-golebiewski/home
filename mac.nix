@@ -19,6 +19,14 @@
   # Apple OpenSSH only. Portable/Nix OpenSSH skips it via IgnoreUnknown.
   programs.ssh.settings."*".UseKeychain = "yes";
 
+  # nix.gc.options is one argv string. Darwin would pass
+  # "--delete-older-than 14d" as a single argument.
+  launchd.agents.nix-gc.config.ProgramArguments = lib.mkForce [
+    "${config.nix.package}/bin/nix-collect-garbage"
+    "--delete-older-than"
+    "14d"
+  ];
+
   # Reload the default key from Keychain at login. Use Apple's ssh-add — Nix
   # OpenSSH does not understand --apple-use-keychain.
   launchd.agents.ssh-add-keychain = {
