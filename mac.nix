@@ -62,6 +62,8 @@
   programs.zsh = {
     shellAliases = {
       "flushdns" = "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder";
+      # Drop store, system, and libproc GC roots. Keep user and direnv pins.
+      "nix-print-roots" = "nix-store --gc --print-roots | egrep -v \"^(/nix/var|/run/\\w+-system|\\{libproc)\"";
     };
     initContent = ''
       # Source the Nix profile for proper environment
