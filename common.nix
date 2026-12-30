@@ -35,6 +35,7 @@ in
     cachix
     dotfiles
     eksctl
+    f3
     ffmpeg
     fluxcd
     fortune
